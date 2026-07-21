@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 import argparse
+from prompts import system_prompt
 
 
 def main():
@@ -27,14 +28,14 @@ def main():
 
     "Creating a chat completion object"
     messages = [
+        {"role": "system", "content": system_prompt},
         {
             "role": "user",
             "content": args.user_prompt,
-        }
+        },
     ]
     completion = client.chat.completions.create(
-        model="openrouter/free",
-        messages=messages,
+        model="openrouter/free", messages=messages, temperature=0
     )
 
     if completion.usage is not None:
