@@ -1,5 +1,31 @@
 import os
 
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Writes the specified content in the specified file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "working_directory": {
+                    "type": "string",
+                    "description": "specifies the directory it should work in",
+                },
+                "file_path": {
+                    "type": "string",
+                    "description": "specifies the name of the directory from which the content needs to be read",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Content which needs to be written in the specified file",
+                },
+            },
+            "required": ["working_directory", "file_path"],
+        },
+    },
+}
+
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     abs_working_directory = os.path.abspath(working_directory)

@@ -1,5 +1,26 @@
 import os
 
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Reads the contents of the specified file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "working_directory": {
+                    "type": "string",
+                    "description": "specifies the directory it should work in",
+                },
+                "file_path": {
+                    "type": "string",
+                    "description": "specifies the name of the directory from which the content needs to be read",
+                },
+            },
+        },
+    },
+}
+
 
 def get_file_content(working_directory: str, file_path: str) -> str:
 
