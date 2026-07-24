@@ -8,10 +8,6 @@ schema_get_file_content = {
         "parameters": {
             "type": "object",
             "properties": {
-                "working_directory": {
-                    "type": "string",
-                    "description": "specifies the directory it should work in",
-                },
                 "file_path": {
                     "type": "string",
                     "description": "specifies the name of the directory from which the content needs to be read",
