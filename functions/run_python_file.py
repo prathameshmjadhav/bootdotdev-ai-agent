@@ -9,10 +9,6 @@ schema_run_python_file = {
         "parameters": {
             "type": "object",
             "properties": {
-                "working_directory": {
-                    "type": "string",
-                    "description": "specifies the directory it should work in",
-                },
                 "file_path": {
                     "type": "string",
                     "description": "File which needs to be run",
@@ -58,7 +54,13 @@ def run_python_file(
         if args:
             command.extend(args)
 
-        subprocess_obj = subprocess.run(command, timeout=30, text=True)
+        subprocess_obj = subprocess.run(
+            command,
+            timeout=30,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
 
         output_str = ""
 
