@@ -10,11 +10,7 @@ schema_get_files_info = {
             "properties": {
                 "directory": {
                     "type": "string",
-                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
-                },
-                "working_directory": {
-                    "type": "string",
-                    "description": "Directory from which the project is",
+                    "description": 'Directory path to list files from, relative to the working directory (default is the working directory itself). if directory is "." or "/", then it means the current directory',
                 },
             },
         },
